@@ -1,0 +1,18 @@
+# Node (React)
+frontend/client/node_modules/
+frontend/client/build/
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Env
+.env
