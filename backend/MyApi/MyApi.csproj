@@ -8,9 +8,17 @@
 
   <ItemGroup>
     <Compile Remove="Controllers\**" />
+    <Compile Remove="MyProject\NewFolder1\**" />
+    <Compile Remove="MyProject\NewFolder\**" />
     <Content Remove="Controllers\**" />
+    <Content Remove="MyProject\NewFolder1\**" />
+    <Content Remove="MyProject\NewFolder\**" />
     <EmbeddedResource Remove="Controllers\**" />
+    <EmbeddedResource Remove="MyProject\NewFolder1\**" />
+    <EmbeddedResource Remove="MyProject\NewFolder\**" />
     <None Remove="Controllers\**" />
+    <None Remove="MyProject\NewFolder1\**" />
+    <None Remove="MyProject\NewFolder\**" />
   </ItemGroup>
 
   <ItemGroup>

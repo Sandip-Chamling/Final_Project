@@ -1,36 +1,47 @@
 ﻿using MyApi.MyProject;
+using MyApi.Repositories;
+using MyApi.Services;
+
+using Npgsql;
+using System.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services
 builder.Services.AddControllers();
 
+// 🔥 Register DB Connection (IMPORTANT)
+builder.Services.AddScoped<IDbConnection>(sp =>
+    new NpgsqlConnection(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
+
+// Register your services
+builder.Services.AddScoped<IPredictionService, PredictionService>();
+builder.Services.AddScoped<IPredictionRepository, PredictionRepository>();
+
 // Add CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp",
         policy => policy
-            .WithOrigins("http://localhost:3000") // React dev server
+            .WithOrigins("http://localhost:3000")
             .AllowAnyHeader()
             .AllowAnyMethod()
     );
 });
 
-// Register services
+// Optional service
 builder.Services.AddScoped<UserService>();
 
-// Add Swagger
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Enable Swagger middleware
+// Middleware
 app.UseSwagger();
-app.UseSwaggerUI(c =>
-{
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
-});
+app.UseSwaggerUI();
 
 app.UseCors("AllowReactApp");
 
