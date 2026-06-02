@@ -81,7 +81,17 @@ namespace MyApi.Services
                    ?? new RecommendationData();
         }
 
+        public async Task<List<Dropdown>> GetEvents()
+        {
+            return await _repo.GetEvents()
+                   ?? new List<Dropdown>();
+        }
 
+        public async Task<List<Dropdown>> GetPlaces()
+        {
+            return await _repo.GetPlaces()
+                   ?? new List<Dropdown>();
+        }
 
     }
        

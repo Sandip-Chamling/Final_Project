@@ -44,5 +44,25 @@ namespace MyApi.Repositories
                 timeSlot
             });
         }
+
+        public async Task<List<Dropdown>> GetEvents()
+        {
+            var query = @"SELECT * FROM get_festivals_names()";
+
+            var result = await _db.QueryAsync<Dropdown>(query);
+
+            return result.ToList();
+        }
+
+        public async Task<List<Dropdown>> GetPlaces()
+        {
+            var query = @"SELECT * FROM get_place_names()";
+
+            var result = await _db.QueryAsync<Dropdown>(query);
+
+            return result.ToList();
+        }
+
+
     }
 }

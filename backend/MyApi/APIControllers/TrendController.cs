@@ -21,5 +21,13 @@ namespace MyApi.APIControllers
 
             return Ok(result);
         }
+
+        [HttpGet("get-event-impact")]
+        public async Task<IActionResult> GetEventImpact(int eventId)
+        {
+            var result = await _service.GetEventImpact(eventId);
+
+            return Ok(result);
+        }
     }
 }

@@ -25,5 +25,19 @@ namespace MyApi.Repositories
 
             return result.ToList();
         }
+
+        public async Task<List<EventImpact>> GetEventImpact(int eventId)
+        {
+            var query = @"SELECT * FROM get_events_details_using_event_id(@eventId)";
+
+            var result = await _db.QueryAsync<EventImpact>(query, new
+            {
+                eventId
+            });
+
+            return result.ToList();
+        }
+
+
     }
 }

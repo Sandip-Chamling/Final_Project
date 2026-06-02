@@ -27,5 +27,19 @@ namespace MyApi.APIControllers
             var result = await _service.GetRecommendation(placeId, date, baseScore, timeSlot);
             return Ok(result);
         }
+
+        [HttpGet("get-events")]
+        public async Task<IActionResult> GetEvents()
+        {
+            var result = await _service.GetEvents();
+            return Ok(result);
+        }
+
+        [HttpGet("get-places")]
+        public async Task<IActionResult> GetPlaces()
+        {
+            var result = await _service.GetPlaces();
+            return Ok(result);
+        }
     }
 }
