@@ -18,6 +18,8 @@ builder.Services.AddScoped<IDbConnection>(sp =>
 // Register your services
 builder.Services.AddScoped<IPredictionService, PredictionService>();
 builder.Services.AddScoped<IPredictionRepository, PredictionRepository>();
+builder.Services.AddScoped<ITrendRepository, TrendRepository>();
+builder.Services.AddScoped<ITrendService, TrendService>();
 
 // Add CORS
 builder.Services.AddCors(options =>

@@ -20,5 +20,12 @@ namespace MyApi.APIControllers
             var result = await _service.GetFinalPrediction(placeId, date, timeSlot);
             return Ok(result);
         }
+
+        [HttpGet("get-recommendation")]
+        public async Task<IActionResult> GetRecommendation(int placeId, string date, int baseScore, string timeSlot)
+        {
+            var result = await _service.GetRecommendation(placeId, date, baseScore, timeSlot);
+            return Ok(result);
+        }
     }
 }

@@ -75,6 +75,14 @@ namespace MyApi.Services
             };
         }
 
+        public async Task<RecommendationData> GetRecommendation(int placeId, string date, int baseScore, string timeSlot)
+        {
+            return await _repo.GetRecommendation(placeId, date, baseScore, timeSlot)
+                   ?? new RecommendationData();
+        }
+
+
+
     }
        
 }

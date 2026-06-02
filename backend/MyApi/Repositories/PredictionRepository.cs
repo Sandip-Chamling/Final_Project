@@ -16,7 +16,7 @@ namespace MyApi.Repositories
 
         public async Task<PredictionData> GetPredictionData(int placeId, string date, string timeSlot)
         {
-            // ✅ Convert to Date only
+         
             DateTime parsedDate = DateTime.Parse(date).Date;
 
             var query = @"SELECT * FROM get_prediction_data(@placeId, @date::date, @timeSlot)";
@@ -25,6 +25,22 @@ namespace MyApi.Repositories
             {
                 placeId,
                 date = parsedDate,
+                timeSlot
+            });
+        }
+
+        public async Task<RecommendationData> GetRecommendation(int placeId, string date, int baseScore, string timeSlot)
+        {
+
+            DateTime parsedDate = DateTime.Parse(date).Date;
+
+            var query = @"SELECT * FROM get_recommendation_slots_new(@placeId, @date::date, @baseScore,@timeSlot)";
+
+            return await _db.QueryFirstOrDefaultAsync<RecommendationData>(query, new
+            {
+                placeId,
+                date = parsedDate,
+                baseScore,
                 timeSlot
             });
         }
